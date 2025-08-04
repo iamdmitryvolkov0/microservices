@@ -1,0 +1,16 @@
+.idea
+
+# Бинарные файлы
+gateway-service-bin
+db-service-bin
+
+# Логи
+gateway-service/logs/
+db-service/logs/
+kafka-service/logs/
+
+# Временные файлы Go
+*.o
+*.a
+*.test
+coverage.out
