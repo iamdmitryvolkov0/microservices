@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option go_package = "/pb";
+
+package tasks;
+
+service TaskService {
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc DeleteTask(DeleteTaskRequest) returns (DeleteTaskResponse);
+  rpc DoneTask(DoneTaskRequest) returns (DoneTaskResponse);
+}
+
+message CreateTaskRequest {
+  string title = 1;
+  string content = 2;
+}
+
+message CreateTaskResponse {
+  string id = 1;
+}
+
+message ListTasksRequest {}
+
+message ListTasksResponse {
+  repeated Task tasks = 1;
+}
+
+message DeleteTaskRequest {
+  string id = 1;
+}
+
+message DeleteTaskResponse {
+  bool success = 1;
+}
+
+message DoneTaskRequest {
+  string id = 1;
+}
+
+message DoneTaskResponse {
+  bool success = 1;
+}
+
+message Task {
+  string id = 1;
+  string title = 2;
+  string content = 3;
+  bool done = 4;
+}
